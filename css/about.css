@@ -1,0 +1,189 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f8f8f8;
+  color: #000;
+  line-height: 1.5;
+}
+
+/* Header */
+header {
+  background: #fff;
+  padding: 20px;
+  text-align: center;
+  border-bottom: 2px solid #ccc;
+}
+
+header h1 {
+  font-size: 36px;
+}
+
+/* About Section */
+.about-section {
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 20px;
+  background: #fff;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 0 15px rgba(0,0,0,0.1);
+}
+
+/* Section Title */
+.section-title h2 {
+  text-align: center;
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+/*cards */
+.team-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  padding: 0 20px;
+}
+
+.flip-card {
+  background: transparent;
+  aspect-ratio: 2 / 3;
+  perspective: 1000px;
+  transition: transform 0.3s;
+  flex: 0 1 calc(25% - 20px); /* 4 cards per row on large screens */
+  max-width: 300px
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.8s;
+  transform-style: preserve-3d;
+}
+
+.flip-card-front,
+.flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  
+ 
+}
+
+.flip-card-front img, .flip-card-back img {
+ width: 100%;
+    max-width: 132px;
+    height: auto;
+    object-fit: cover;
+    border-radius: 30px;
+    margin-bottom: 10px;
+}
+
+.flip-card-front {
+  background: #ccc;
+}
+
+.flip-card-back {
+  background: #f3f3f3;
+  transform: rotateY(180deg);
+}
+
+.flip-card:hover .flip-card-inner,
+.flip-card:focus .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card:focus {
+  outline: 3px solid #007bff;
+  transform: scale(1.05);
+}
+
+.card-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 10px;
+  gap: 5px;
+}
+/*card content */
+.card-content h3 {
+    color: #fff;        
+    font-size: 18px;    
+    font-weight: 700;   
+    margin: 0;
+}
+
+/* Title / Role */
+.card-content span.title {
+    color: #fff;
+    font-size: 14px;    
+    font-weight: 600;   
+}
+
+/* Paragraphs */
+.card-content p {
+    color: #fff;
+    font-size: 13px;    
+    font-weight: 400;   
+    margin: 0;
+}
+
+/* Button */
+.card-content .button {
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #000;                
+    background-color: #ffd700;  
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.card-content .button:hover,
+.card-content .button:focus {
+    background-color: #e5c100;
+    outline: none;
+}
+
+/* Responsive */
+
+/* Tablet view (≤ 1024px) → 3 cards per row */
+@media (max-width: 1024px) {
+  .flip-card {
+    flex: 0 1 calc(33.33% - 20px);
+  }
+}
+
+/* Small tablets / landscape phones (≤ 768px) → 2 cards per row */
+@media (max-width: 768px) {
+  .flip-card {
+    flex: 0 1 calc(50% - 20px);
+  }
+}
+
+/* Mobile phones (≤ 480px) → 1 card per row */
+@media (max-width: 480px) {
+  .flip-card {
+    flex: 0 1 100%;
+  }
+}
+
+

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="description" content="Samsung Tizen TV basic Application" />
+
+  <title>My TV App</title>
+
+  <link rel="stylesheet" href="css/style.css" />
+   <link rel="stylesheet" href="css/about.css" >
+    <link rel="stylesheet" href="css/contact.css">
+   
+  <script src="js/main.js" defer></script>
+</head>
+
+<body>
+  <!-- HEADER -->
+<header>
+  <div class="header-left">
+    <img src="images/logo1.svg" alt="Logo" class="logo">
+    <h1>Baniyan</h1>
+  </div>
+
+  <!-- Hamburger menu icon -->
+  <div class="menu-icon" onclick="toggleMenu()">&#9776;</div>
+
+	<!-- Desktop menu -->
+<nav class="top-menu">
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="contact.html"  target="_blank">Contact</a></li>
+    <li><a href="about.html"  target="_blank">About</a></li>
+    <li><a href="newpage.html">New Page</a></li>
+  </ul>
+</nav>
+
+<!-- Mobile sidebar menu -->
+<nav class="menu1" id="navMenu">
+  <span class="close-btn" onclick="toggleMenu()">&times;</span>
+  <ul>
+    <li><a href="index.html" tabindex="0">Home</a></li>
+    <li><a href="contact.html" tabindex="0">Contact</a></li>
+    <li><a href="about.html" tabindex="0">About</a></li>
+    <li><a href="newpage.html" tabindex="0">New Page</a></li>
+  </ul>
+</nav>
+	
+</header>
+
+  <!-- MAIN -->
+  <main>
+    <!-- Banner / Slider -->
+    <section class="slider-container">
+      <!-- Left side: Images -->
+      <div class="slider-images">
+        <div class="slide active">
+          <img src="images/Banner.svg" alt="Banner 1" />
+        </div>
+        <div class="slide">
+          <img src="images/Banner1.svg" alt="Banner 2" />
+        </div>
+        <div class="slide">
+          <img src="images/Banner2.svg" alt="Banner 3" />
+        </div>
+      </div>
+
+      <!-- Right side: Content -->
+      <div class="slider-content">
+        <div class="content active">
+          <h2>Built on Trust</h2>
+          <p>Trust is the foundation of every strong relationship. We are committed to reliability, honesty, and transparency in everything we do, ensuring confidence at every step.</p>
+        </div>
+        <div class="content">
+          <h2>Stronger Together</h2>
+          <p>Bringing people together, embracing diversity, and building a community where every hand counts. Unity is our strength, and collaboration is our path to success.</p>
+        </div>
+        <div class="content">
+          <h2>United in Support</h2>
+          <p>Every hand joined brings hope and strength to those in need.</p>
+        </div>
+      </div>
+    </section>
+    <!-- about section -->
+     <section class="about-section">
+      <h1>About Us</h1>
+      <p>Some text about who we are and what we do.</p>
+      <p>Resize the browser window to see that this page is responsive.</p>
+    </section>
+
+    <section class="team-section">
+      <div class="section-title">
+        <h2>Our Best Working Team</h2>
+      </div>
+
+      <div class="team-container">
+        <!-- Card 1 -->
+        <div class="flip-card" tabindex="0">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <img src="images/h2-team-1.png" alt="John Doe">
+             <div class="card-content">
+             <h3>John Doe</h3>
+              <span class="title">Designer</span>
+              <p>Some text that describes me.</p>
+              <p>john@example.com</p>
+              <p><button class="button">Contact</button></p>
+             </div> 
+            </div>
+            <div class="flip-card-back">
+              <h3 class="blk">Gorjona Hiller</h3>
+              <span class="blk">Daycare Manager</span>
+              <img src="images/h2-team-1.png" alt="John Doe">
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="flip-card" tabindex="0">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <img src="images/h2-team-2.png" alt="Mike Ross">
+              <div class="card-content">
+              <h3>Mike Ross</h3>
+              <span class="title">Art Director</span>
+              <p>Some text that describes me.</p>
+              <p>mike@example.com</p>
+              <p><button class="button">Contact</button></p>
+              </div>
+            </div>
+            <div class="flip-card-back">
+              <h3 class="blk">Jane Smith</h3>
+              <span class="blk">Assistant Manager</span>
+              <img src="images/h2-team-2.png" alt="Mike Ross">
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="flip-card" tabindex="0">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <img src="images/h2-team-3.png" alt="Jane Doe">
+             <div class="card-content">
+             <h3>Jane Doe</h3>
+              <span class="title">CEO & Founder</span>
+              <p>Some text that describes me.</p>
+              <p>jane@example.com</p>
+              <p><button class="button">Contact</button></p>
+             </div> 
+            </div>
+            <div class="flip-card-back">
+              <h3 class="blk">Michael Lee</h3>
+              <span class="blk">Team Lead</span>
+              <img src="images/h2-team-3.png" alt="Jane Doe">
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="flip-card" tabindex="0">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <img src="images/h2-team-4.png" alt="Sarah Johnson">
+              <div class="card-content"><h3>Sarah Johnson</h3>
+              <span class="title">CEO & Founder</span>
+              <p>Some text that describes me.</p>
+              <p>jane@example.com</p>
+              <p><button class="button">Contact</button></p></div>
+            </div>
+            <div class="flip-card-back">
+              <h3 class="blk">Sarah Johnson</h3>
+              <span class="blk">Designer</span>
+              <img src="images/h2-team-4.png" alt="Sarah Johnson">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- contact scetion -->
+ 			<h2 class="title">contact us</h2>
+     <section class="contact-section">
+     
+      <h2>Contact Us</h2>
+      <form action="/action_page.php" method="post" class="contact-form">
+        <label for="fname">First Name</label>
+        <input type="text" id="fname" name="firstname" placeholder="Your first name.." required>
+
+        <label for="lname">Last Name</label>
+        <input type="text" id="lname" name="lastname" placeholder="Your last name.." required>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="Your email.." required>
+
+        <label for="subject">Message</label>
+        <textarea id="subject" name="subject" placeholder="Write your message.." rows="6" required></textarea>
+
+        <button type="submit">Submit</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2025 My TV App. All Rights Reserved.</p>
+  </footer>
+</body>
+</html>
