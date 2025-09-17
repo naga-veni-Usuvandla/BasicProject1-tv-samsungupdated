@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <title>Contact Form</title>
+     <link rel="stylesheet" href="../css/contact.css">
+<link rel="stylesheet" href="../css/style.css" />
+<script src="../js/main.js" defer></script>
+<script src="../js/contact.js" defer></script>
+
+</head>
+<body>
+
+ <!-- HEADER -->
+<header>
+  <div class="header-left">
+    <img src="../images/logo1.svg" alt="Logo" class="logo">
+    <h1>Baniyan</h1>
+  </div>
+
+  <!-- Hamburger menu icon -->
+  <div class="menu-icon" >&#9776;</div>
+
+<!-- Desktop menu -->
+<nav class="top-menu">
+  <ul>
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="contact.html" target="_blank">Contact</a></li>
+    <li><a href="about.html" target="_blank">About</a></li>
+    <li><a href="newpage.html">New Page</a></li>
+  </ul>
+</nav>
+
+<!-- Mobile sidebar menu -->
+<nav class="menu1" id="navMenu">
+ <!-- <span class="close-btn" >&times;</span --> 
+  <ul>
+    <li><a href="../index.html" tabindex="0">Home</a></li>
+    <li><a href="contact.html" tabindex="0">Contact</a></li>
+    <li><a href="about.html" tabindex="0">About</a></li>
+    <li><a href="newpage.html" tabindex="0">New Page</a></li>
+  </ul>
+</nav>
+
+</header>
+
+  <main>
+  		<section class="contact-section">
+  <h2 class="title">Contact Us</h2>
+
+  <form class="contact-form" novalidate>
+    <label for="firstname">First Name</label>
+    <input type="text" id="firstname" name="firstname" placeholder="Your first name.."
+           required minlength="2" maxlength="30" pattern="[A-Za-z]+"
+           title="First name should only contain letters" aria-required="true" aria-label="First Name">
+
+    <label for="lastname">Last Name</label>
+    <input type="text" id="lastname" name="lastname" placeholder="Your last name.."
+           required minlength="2" maxlength="30" pattern="[A-Za-z]+"
+           title="Last name should only contain letters" aria-required="true" aria-label="Last Name">
+
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" placeholder="yourname@example.com"
+           required title="Please enter a valid email address" aria-required="true"
+           aria-label="Email" aria-describedby="emailHelp">
+    <small id="emailHelp">We'll never share your email.</small>
+
+    <label for="phone">Phone (optional)</label>
+    <input type="tel" id="phone" name="phone" placeholder="123-456-7890"
+           pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" title="Format: 123-456-7890"
+           aria-label="Phone Number">
+
+    <label for="reason">Reason for Contact</label>
+    <select id="reason" name="reason" required aria-label="Reason for Contact">
+      <option value="">-- Select --</option>
+      <option value="support">Support</option>
+      <option value="feedback">Feedback</option>
+      <option value="business">Business Inquiry</option>
+    </select>
+
+    <label for="subject">Message</label>
+    <textarea id="subject" name="subject" placeholder="Write your message.."
+              required minlength="10" rows="6" title="Message should be at least 10 characters long"
+              aria-required="true" aria-label="Message"></textarea>
+
+    <label for="file">Attach File (optional)</label>
+    <input type="file" id="file" name="file" accept=".pdf,.jpg,.png">
+
+    <input type="text" name="website" style="display:none">
+
+    <button type="submit" id="submit">Submit</button>
+  </form>
+
+  <div id="thankYouMessage" style="display:none; margin-top:20px; color:green; font-weight:bold;">
+    Thank you for submitting the form!
+  </div>
+</section>
+  		
+  </main>
+
+  <!-- FOOTER -->
+ <footer class="footer">
+  <div class="footer-container">
+    <div class="footer-left">
+      <img src="../images/logo1.svg" alt="Logo" class="footer-logo">
+      <p>&copy; 2025 Your Company. All Rights Reserved.</p>
+    </div>
+
+  <div class="footer-links">
+  <ul>
+    <li><a href="">About Us</a></li>
+    <li><a href="">Contact</a></li>
+    <li><a href="#">Privacy Policy</a></li>
+    <li><a href="#">Terms of Service</a></li>
+  </ul>
+</div>
+  
+
+<div class="footer-social">
+  <ul>
+    <li><a href="#"><i class="fab fa-facebook"></i></a></li> 
+    <li><a href="#"><i class="fab fa-twitter"></i></a></li> 
+    <li><a href="#"><i class="fab fa-linkedin"></i></a></li>
+    <li><a href="#"><i class="fab fa-instagram"></i></a></li>
+  </ul>
+</div>
+  </div>
+</footer>
+
+</body>
+</html>

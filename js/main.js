@@ -87,83 +87,134 @@ document.addEventListener("keydown", function (e) {
 	});
 
 //Banner section
-window.onload = function() {
-	var currentSlide = 0;
-	var slides = document.querySelectorAll(".slide");
-	var contents = document.querySelectorAll(".content");
 
-	function showSlide(index) {
-	  // Remove active class
-	  Array.prototype.forEach.call(slides, function(s) {
-	    s.classList.remove("active");
+window.onload = () => {
+	  let currentSlide = 0;
+	  const slides = document.querySelectorAll(".slide");
+	  const contents = document.querySelectorAll(".content");
+	  const intervalTime = 3000;
+	  let slideInterval;
+
+	  const showSlide = (index) => {
+	    slides.forEach((s, i) => s.classList.toggle("active", i === index));
+	    contents.forEach((c, i) => c.classList.toggle("active", i === index));
+	  };
+
+	  const nextSlide = () => {
+	    currentSlide = (currentSlide + 1) % slides.length;
+	    showSlide(currentSlide);
+	  };
+
+	  // Auto slide
+	  const startSlide = () => (slideInterval = setInterval(nextSlide, intervalTime));
+	  const stopSlide = () => clearInterval(slideInterval);
+
+	  // Start
+	  startSlide();
+
+	  // Pause on hover
+	  slides.forEach(slide => {
+	    slide.addEventListener("mouseenter", stopSlide);
+	    slide.addEventListener("mouseleave", startSlide);
 	  });
-	  Array.prototype.forEach.call(contents, function(c) {
-	    c.classList.remove("active");
-	  });
-
-	  // Add active class to current
-	  slides[index].classList.add("active");
-	  contents[index].classList.add("active");
-	}
-
-	// Auto-slide every 3 seconds
-	setInterval(function() {
-	  currentSlide = (currentSlide + 1) % slides.length;
-	  showSlide(currentSlide);
-	}, 3000);
-
 	};
-	
-	
-	//menu icon
+
 
 	// Function to toggle mobile menu
-	function toggleMenu() {
-	  const navMenu = document.getElementById('navMenu');
-	  navMenu.classList.toggle('open');
-	}
+	document.addEventListener('DOMContentLoaded', () => {
+		  const menuIcon = document.querySelector('.menu-icon');
+		  const navMenu = document.getElementById('navMenu');
 
-	// Optional: close menu if clicking outside (mobile)
-	document.addEventListener('click', function(event) {
-	  const navMenu = document.getElementById('navMenu');
-	  const menuIcon = document.querySelector('.menu-icon');
+		  if(menuIcon && navMenu) {
+		    menuIcon.addEventListener('click', () => {
+		      navMenu.classList.toggle('open');
+		    });
 
-	  if (!navMenu.contains(event.target) && !menuIcon.contains(event.target)) {
-	    navMenu.classList.remove('open');
-	  }
-	});
+		    document.addEventListener('click', (event) => {
+		      if (!navMenu.contains(event.target) && !menuIcon.contains(event.target)) {
+		        navMenu.classList.remove('open');
+		      }
+		    });
+		  }
+		});
+
+
+	
+
 
 	
 	// Get all focusable elements
-	const focusable = Array.from(document.querySelectorAll('[tabindex="0"]'));
-	let currentIndex = 0;
+	const teamMembers = [
+	                     { name: "John Doe", role: "Designer", email: "john@example.com", img: "images/h2-team-1.png", backRole: "Designer" },
+	                     { name: "Mike Ross", role: "Art Director", email: "mike@example.com", img: "images/h2-team-2.png", backRole: "Art Director" },
+	                     { name: "Jane Doe", role: "CEO & Founder", email: "jane@example.com", img: "images/h2-team-3.png", backRole: "CEO & Founder" },
+	                     { name: "Sarah Johnson", role: "Designer", email: "sarah@example.com", img: "images/h2-team-4.png", backRole: "Designer" },
+	                     { name: "Alex Martin", role: "Project Manager", email: "alex@example.com", img: "images/h2-team-5.png", backRole: "Management" },
+	                     { name: "Lisa Wong", role: "UI/UX Specialist", email: "lisa@example.com", img: "images/h2-team-1.png", backRole: "UI/UX" },
+	                     { name: "David Kim", role: "Software Engineer", email: "david@example.com", img: "images/h2-team-2.png", backRole: "Engineering" },
+	                     { name: "Emma Brown", role: "Marketing Head", email: "emma@example.com", img: "images/h2-team-3.png", backRole: "Marketing" }
+	                     
+	                   ];
 
-	// Set initial focus
-	focusable[currentIndex].focus();
-	focusable[currentIndex].classList.add('focused');
+	                   const container = document.getElementById("teamContainer");
 
-	document.addEventListener('keydown', function(e) {
-	  const key = e.keyCode;
+	                   teamMembers.forEach(member => {
+	                     const card = document.createElement("div");
+	                     card.className = "flip-card";
+	                     card.tabIndex = 0;
 
-	  // Remove focus style from current
-	  focusable[currentIndex].classList.remove('focused');
+	                     card.innerHTML = `
+	                       <div class="flip-card-inner">
+	                         <div class="flip-card-front">
+	                           <img src="${member.img}" alt="${member.name}">
+	                           <div class="card-content">
+	                             <h3>${member.name}</h3>
+	                             <span class="title">${member.role}</span>
+	                             <p>${member.email}</p>
+	                             <p><button class="button">Contact</button></p>
+	                           </div>
+	                         </div>
+	                         <div class="flip-card-back">
+	                           <h3 class="blk">${member.name}</h3>
+	                           <span class="blk">${member.backRole}</span>
+	                           <img src="${member.img}" alt="${member.name}">
+	                         </div>
+	                       </div>
+	                     `;
+	                     container.appendChild(card);
+	                   });
 
-	  if (key === 37) { // Left
-	    currentIndex = (currentIndex - 1 + focusable.length) % focusable.length;
-	  } else if (key === 39) { // Right
-	    currentIndex = (currentIndex + 1) % focusable.length;
-	  } else if (key === 38) { // Up
-	    currentIndex = (currentIndex - 1 + focusable.length) % focusable.length;
-	  } else if (key === 40) { // Down
-	    currentIndex = (currentIndex + 1) % focusable.length;
-	  } else if (key === 13) { // Enter / OK
-	    focusable[currentIndex].click(); // Trigger action
-	  } else if (key === 10009) { // RETURN / BACK
-	    tizen.application.getCurrentApplication().exit();
-	  }
+	//Form :-
+	                   document.addEventListener("DOMContentLoaded", function() {
+	                	   // Select all forms with class "contact-form"
+	                	   const forms = document.querySelectorAll(".contact-form");
 
-	  // Add focus style to new element
-	  focusable[currentIndex].focus();
-	  focusable[currentIndex].classList.add('focused');
-	});
+	                	   forms.forEach(form => {
+	                	     const thankYouMessage = form.querySelector(".thank-you-message");
+
+	                	     form.addEventListener("submit", function(e) {
+	                	       e.preventDefault(); // Prevent page reload
+
+	                	       // Check validity of the form
+	                	       if (!form.checkValidity()) {
+	                	         alert("Please fill all fields correctly.");
+	                	         return;
+	                	       }
+
+	                	       // Show thank you message if exists
+	                	       if (thankYouMessage) {
+	                	         thankYouMessage.style.display = "block";
+	                	       } else {
+	                	         alert("Form submitted successfully!");
+	                	       }
+
+	                	       // Reset the form
+	                	       form.reset();
+	                	     });
+	                	   });
+	                	 });
+
+
+	
+	
 

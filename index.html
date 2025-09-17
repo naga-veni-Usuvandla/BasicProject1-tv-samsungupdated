@@ -4,6 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <meta name="description" content="Samsung Tizen TV basic Application" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
   <title>My TV App</title>
 
@@ -12,6 +13,7 @@
     <link rel="stylesheet" href="css/contact.css">
    
   <script src="js/main.js" defer></script>
+  
 </head>
 
 <body>
@@ -23,28 +25,30 @@
   </div>
 
   <!-- Hamburger menu icon -->
-  <div class="menu-icon" onclick="toggleMenu()">&#9776;</div>
+  <div class="menu-icon" >&#9776;</div>
 
-	<!-- Desktop menu -->
+<!-- Desktop menu -->
 <nav class="top-menu">
   <ul>
-    <li><a href="index.html">Home</a></li>
-    <li><a href="contact.html"  target="_blank">Contact</a></li>
-    <li><a href="about.html"  target="_blank">About</a></li>
-    <li><a href="newpage.html">New Page</a></li>
+    <li><a href="index.html" tabindex="0">Home</a></li>
+    <li><a href="pages/contact.html"tabindex="0"  target="_blank"> About </a></li>
+    <li><a href="pages/about.html" tabindex="0" target="_blank">Contact</a></li>
+    <li><a href="pages/newpage.html"  tabindex="0">New Page</a></li>
   </ul>
 </nav>
 
 <!-- Mobile sidebar menu -->
 <nav class="menu1" id="navMenu">
-  <span class="close-btn" onclick="toggleMenu()">&times;</span>
+
   <ul>
     <li><a href="index.html" tabindex="0">Home</a></li>
-    <li><a href="contact.html" tabindex="0">Contact</a></li>
-    <li><a href="about.html" tabindex="0">About</a></li>
-    <li><a href="newpage.html" tabindex="0">New Page</a></li>
+    <li><a href="pages/contact.html" tabindex="0"> About</a></li>
+    <li><a href="pages/about.html" tabindex="0"> Contact</a></li>
+    <li><a href="pages/newpage.html" tabindex="0">New Page</a></li>
   </ul>
 </nav>
+
+
 	
 </header>
 
@@ -82,127 +86,137 @@
       </div>
     </section>
     <!-- about section -->
-     <section class="about-section">
-      <h1>About Us</h1>
-      <p>Some text about who we are and what we do.</p>
-      <p>Resize the browser window to see that this page is responsive.</p>
-    </section>
+  	<section class="team-section">
+  <div class="section-title">
+    <h2>Our Best Working Team</h2>
+  </div>
 
-    <section class="team-section">
-      <div class="section-title">
-        <h2>Our Best Working Team</h2>
-      </div>
+  <div id="teamContainer" class="team-container">
+    <!-- JS will generate cards here -->
+  </div>
+</section>
+    <!-- contact scetion form starts here -->
+    
+    		<h2 class="title1">contact us</h2>
+    <section class="contact-section">
+      <h2>Contact Form</h2>
+     		<form action="/submit" method="post" class="contact-form" novalidate>
+			<label for="firstname">First Name</label>
+		<input 
+			  type="text" 
+				  id="firstname" 
+				  name="firstname" 
+				  placeholder="Your first name.." 
+				  required 
+				  minlength="2" 
+				  maxlength="30"
+				  pattern="[A-Za-z]+" 
+				  title="First name should only contain letters"
+				  aria-required="true"
+				  aria-label="First Name"
+				/>
 
-      <div class="team-container">
-        <!-- Card 1 -->
-        <div class="flip-card" tabindex="0">
-          <div class="flip-card-inner">
-            <div class="flip-card-front">
-              <img src="images/h2-team-1.png" alt="John Doe">
-             <div class="card-content">
-             <h3>John Doe</h3>
-              <span class="title">Designer</span>
-              <p>Some text that describes me.</p>
-              <p>john@example.com</p>
-              <p><button class="button">Contact</button></p>
-             </div> 
-            </div>
-            <div class="flip-card-back">
-              <h3 class="blk">Gorjona Hiller</h3>
-              <span class="blk">Daycare Manager</span>
-              <img src="images/h2-team-1.png" alt="John Doe">
-            </div>
-          </div>
-        </div>
+  <label for="lastname">Last Name</label>
+<input 
+  type="text" 
+  id="lastname" 
+  name="lastname" 
+  placeholder="Your last name.." 
+  required 
+  minlength="2" 
+  maxlength="30"
+  pattern="[A-Za-z]+" 
+  title="Last name should only contain letters"
+  aria-required="true"
+  aria-label="Last Name"
+/>
 
-        <!-- Card 2 -->
-        <div class="flip-card" tabindex="0">
-          <div class="flip-card-inner">
-            <div class="flip-card-front">
-              <img src="images/h2-team-2.png" alt="Mike Ross">
-              <div class="card-content">
-              <h3>Mike Ross</h3>
-              <span class="title">Art Director</span>
-              <p>Some text that describes me.</p>
-              <p>mike@example.com</p>
-              <p><button class="button">Contact</button></p>
-              </div>
-            </div>
-            <div class="flip-card-back">
-              <h3 class="blk">Jane Smith</h3>
-              <span class="blk">Assistant Manager</span>
-              <img src="images/h2-team-2.png" alt="Mike Ross">
-            </div>
-          </div>
-        </div>
+ <label for="email">Email</label>
+<input 
+  type="email" 
+  id="email" 
+  name="email" 
+  placeholder="yourname@example.com"
+  required 
+  title="Please enter a valid email address"
+  aria-required="true"
+  aria-label="Email"
+  aria-describedby="emailHelp"
+/>
+<small id="emailHelp">We'll never share your email.</small>
 
-        <!-- Card 3 -->
-        <div class="flip-card" tabindex="0">
-          <div class="flip-card-inner">
-            <div class="flip-card-front">
-              <img src="images/h2-team-3.png" alt="Jane Doe">
-             <div class="card-content">
-             <h3>Jane Doe</h3>
-              <span class="title">CEO & Founder</span>
-              <p>Some text that describes me.</p>
-              <p>jane@example.com</p>
-              <p><button class="button">Contact</button></p>
-             </div> 
-            </div>
-            <div class="flip-card-back">
-              <h3 class="blk">Michael Lee</h3>
-              <span class="blk">Team Lead</span>
-              <img src="images/h2-team-3.png" alt="Jane Doe">
-            </div>
-          </div>
-        </div>
+  <label for="phone">Phone (optional)</label>
+<input 
+  type="tel" 
+  id="phone" 
+  name="phone" 
+  placeholder="123-456-7890" 
+  pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" 
+  title="Format: 123-456-7890"
+  aria-label="Phone Number"
+/>
+<label for="reason">Reason for Contact</label>
+<select id="reason" name="reason" required aria-label="Reason for Contact">
+  <option value="">-- Select --</option>
+  <option value="support">Support</option>
+  <option value="feedback">Feedback</option>
+  <option value="business">Business Inquiry</option>
+</select>
 
-        <!-- Card 4 -->
-        <div class="flip-card" tabindex="0">
-          <div class="flip-card-inner">
-            <div class="flip-card-front">
-              <img src="images/h2-team-4.png" alt="Sarah Johnson">
-              <div class="card-content"><h3>Sarah Johnson</h3>
-              <span class="title">CEO & Founder</span>
-              <p>Some text that describes me.</p>
-              <p>jane@example.com</p>
-              <p><button class="button">Contact</button></p></div>
-            </div>
-            <div class="flip-card-back">
-              <h3 class="blk">Sarah Johnson</h3>
-              <span class="blk">Designer</span>
-              <img src="images/h2-team-4.png" alt="Sarah Johnson">
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <!-- contact scetion -->
- 			<h2 class="title">contact us</h2>
-     <section class="contact-section">
-     
-      <h2>Contact Us</h2>
-      <form action="/action_page.php" method="post" class="contact-form">
-        <label for="fname">First Name</label>
-        <input type="text" id="fname" name="firstname" placeholder="Your first name.." required>
+  <label for="subject">Message</label>
+<textarea 
+  id="subject" 
+  name="subject" 
+  placeholder="Write your message.." 
+  required 
+  minlength="10"
+  rows="6"
+  title="Message should be at least 10 characters long"
+  aria-required="true"
+  aria-label="Message"
+></textarea>
+  
 
-        <label for="lname">Last Name</label>
-        <input type="text" id="lname" name="lastname" placeholder="Your last name.." required>
+  <label for="file">Attach File (optional)</label>
+  <input type="file" id="file" name="file" accept=".pdf,.jpg,.png">
 
-        <label for="email">Email</label>
-        <input type="email" id="email" name="email" placeholder="Your email.." required>
+  <!-- Honeypot for bots -->
+  <input type="text" name="website" style="display:none">
 
-        <label for="subject">Message</label>
-        <textarea id="subject" name="subject" placeholder="Write your message.." rows="6" required></textarea>
-
-        <button type="submit">Submit</button>
-      </form>
+  <button type="submit" id="submit">Submit</button>
+</form>
+     		
     </section>
   </main>
 
   <!-- FOOTER -->
-  <footer>
-    <p>&copy; 2025 My TV App. All Rights Reserved.</p>
-  </footer>
+ <footer class="footer">
+  <div class="footer-container">
+    <div class="footer-left">
+      <img src="images/logo1.svg" alt="Logo" class="footer-logo">
+      <p>&copy; 2025 Your Company. All Rights Reserved.</p>
+    </div>
+
+  <div class="footer-links">
+  <ul>
+    <li><a href="">About Us</a></li>
+    <li><a href="">Contact</a></li>
+    <li><a href="#">Privacy Policy</a></li>
+    <li><a href="#">Terms of Service</a></li>
+  </ul>
+</div>
+  
+
+<div class="footer-social">
+  <ul>
+    <li><a href="#"><i class="fab fa-facebook"></i></a></li> 
+    <li><a href="#"><i class="fab fa-twitter"></i></a></li> 
+    <li><a href="#"><i class="fab fa-linkedin"></i></a></li>
+    <li><a href="#"><i class="fab fa-instagram"></i></a></li>
+  </ul>
+</div>
+  </div>
+</footer>
+ 
 </body>
 </html>
